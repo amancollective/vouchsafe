@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F4F7FF">
+<title>Vouchsafe</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../trust.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a made-up software company, all in this tab. Nothing here is real and nothing is sent. <a href="../">About Vouchsafe</a></div>
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Vouchsafe" width="220" height="56">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Vouchsafe" width="150" height="38"></a>
+    <a href="#/questionnaires" data-nav="questionnaires">Questionnaires</a>
+    <a href="#/library" data-nav="library">Answer library <span class="count" id="n-due" hidden></span></a>
+    <a href="#/trust" data-nav="trust">Trust page</a>
+    <a href="#/requests" data-nav="requests">Requests <span class="count" id="n-req" hidden></span></a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <a href="#/logs" data-nav="logs">Logs</a>
+    <p class="care">Every answer is one a person approved. Documents go out only when you say yes.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

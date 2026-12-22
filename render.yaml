@@ -1,0 +1,27 @@
+# Lets "Deploy to Render" set up Vouchsafe in a few clicks. Your answers and documents are
+# kept on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: vouchsafe
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: vouchsafe-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: VOUCHSAFE_PASSWORD
+        generateValue: true
+      - key: VOUCHSAFE_SECRET
+        generateValue: true
+      - key: VOUCHSAFE_DATA_DIR
+        value: /var/data
+      - key: VOUCHSAFE_TRUST_PROXY
+        value: "1"
+      - key: VOUCHSAFE_PUBLIC_URL
+        sync: false

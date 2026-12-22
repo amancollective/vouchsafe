@@ -1,0 +1,35 @@
+name: Something's broken
+description: Vouchsafe isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Matching questions to answers
+        - Reading or writing Excel and CSV files
+        - The answer library
+        - The trust page
+        - Document requests and links
+        - Claude matching
+        - Running the server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say what you expected and what happened, and paste any message from Logs. If a questionnaire wasn't read right, describe its layout (which columns hold what) instead of attaching it, and never paste your answers, documents, mail password or Claude key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Docker on a VPS, Render, a questionnaire from a big bank

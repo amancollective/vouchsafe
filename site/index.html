@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vouchsafe: security questionnaires and a trust page</title>
+  <meta name="description" content="Vouchsafe keeps one library of approved answers to security questions, fills in buyers' Excel and CSV questionnaires from it, and gives you a trust page where buyers read your controls and ask for your SOC 2 report. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F4F7FF">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Vouchsafe" width="180" height="46">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/vouchsafe#install-it">Install</a><a href="https://github.com/amancollective/vouchsafe">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Answer security questionnaires in hours. <em>From answers you already approved.</em></h1>
+      <p>For small software companies selling to bigger ones. Drop in a buyer's questionnaire and get it back with your approved answers filled in, and give buyers a trust page where they read how you protect data and ask for your SOC 2 report.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/vouchsafe#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Vouchsafe's page for a made-up questionnaire from Northwind Health with 16 questions: 13 drafted from the library, one to check and two that need an answer. The question 'Is customer data encrypted when it is stored?' is drafted with the library answer about AES-256 encryption, and 'How frequently are user access reviews performed?' is marked to check.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>One answer library</b>Each answer written once, with who approved it and when. Answers come up for review after a year, or whenever you choose.</li>
+        <li><b>Questionnaires in, answered</b>Upload the buyer's Excel or CSV file. Vouchsafe finds the questions, drafts each one from your library and gives you back the same file with your answers in it.</li>
+        <li><b>Same question, other words</b>"Encrypted when stored", "encryption at rest" and "persisted data protection" match the same answer. Claude can help with the harder ones, if you add a key.</li>
+        <li><b>A trust page</b>Short versions of the answers you choose, public documents, subprocessors, and a form where buyers ask for the rest. You approve each request, and the link runs out after a few days.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Never an answer you didn't approve</h2>
+      <p>Vouchsafe matches; it doesn't write. Every draft is an answer someone on your team approved, a question it can't match is left for a person, and only approved answers go into the file you send back. Documents marked "on request" go out only when you say yes.</p>
+<pre>docker run -d -p 8080:8080 -v vouchsafe-data:/data \
+  -e VOUCHSAFE_PASSWORD='choose-a-long-password' \
+  -e VOUCHSAFE_PUBLIC_URL='https://trust.yourcompany.com' \
+  vouchsafe</pre>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Vouchsafe is made by Aman Dudeja. To get it set up for your company, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Vouchsafe is open source under the GNU AGPL, version 3. The demo's company, buyers and documents are made up. SOC 2 is a framework of the AICPA, and Excel is a trademark of Microsoft; Vouchsafe isn't made by either or connected with them. Vouchsafe helps you answer questionnaires; it isn't an audit and doesn't make you compliant with anything.</footer>
+</body>
+</html>
